@@ -1,0 +1,5 @@
+streamlit>=1.50
+ortools>=9.10
+plotly>=5.20
+anthropic>=0.40
+pytest>=8
