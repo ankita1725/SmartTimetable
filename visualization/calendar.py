@@ -51,7 +51,7 @@ def build_week_figure(week_start: date, prefs: Preferences, occupied: list[Occup
         if y1 <= y0:  # entirely outside the study-day window
             return
         fig.add_shape(type="rect", x0=day + 0.04, x1=day + 0.96, y0=y0, y1=y1, fillcolor=fill, opacity=opacity,
-                      line=dict(color=line, width=1.5, dash=dash), layer="below")
+                      line=dict(color=line, width=1.5, dash=dash), layer="between")
         if text and (y1 - y0) >= 0.5:
             fig.add_annotation(x=day + 0.5, y=(y0 + y1) / 2, text=_short(text), showarrow=False,
                                font=dict(size=10, color=ink), align="center")
@@ -65,7 +65,7 @@ def build_week_figure(week_start: date, prefs: Preferences, occupied: list[Occup
     for s in sessions:
         colour = colours.get(s.subject, PALETTE[0])
         mark = {"done": "✓ ", "missed": "✗ "}.get(s.status, "")
-        box(s.start, s.end, colour, 0.35 if s.status == "missed" else 0.9, colour, "solid", f"{mark}{s.title}",
+        box(s.start, s.end, colour, 0.35 if s.status == "missed" else 1.0, colour, "solid", f"{mark}{s.title}",
             f"{mark}{s.title}<br>{s.subject}<br>{s.start:%H:%M}-{s.end:%H:%M} ({s.status})",
             ink="#1f2933" if s.status == "missed" else "white")
     for name in sorted({o.subject for o in occupied if o.subject} | {s.subject for s in sessions}):
@@ -85,5 +85,5 @@ def build_week_figure(week_start: date, prefs: Preferences, occupied: list[Occup
                    gridcolor="#e6e9ee", fixedrange=True),
         legend=dict(orientation="h", y=-0.02), hovermode="closest")
     for d in range(1, 7):
-        fig.add_vline(x=d, line=dict(color="#e6e9ee", width=1))
+        fig.add_shape(type="line", x0=d, x1=d, y0=top, y1=bottom, line=dict(color="#e6e9ee", width=1), layer="below")
     return fig

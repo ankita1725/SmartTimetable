@@ -35,7 +35,7 @@ def test_each_event_is_one_rectangle_at_the_right_place_and_clipped_to_the_day()
     # Maths class Mon, Physics class Wed 07:00-09:00 (clipped to 08:00-09:00), Dentist Tue, "Night" (23:00 > 22:00) dropped, + 1 study
     assert len(boxes) == 4
     study = boxes[-1]
-    assert (study.x0, study.x1) == (2.04, 2.96) and (study.y0, study.y1) == (16.0, 18.0) and study.opacity == 0.9
+    assert (study.x0, study.x1) == (2.04, 2.96) and (study.y0, study.y1) == (16.0, 18.0) and study.opacity == 1.0
     clipped = next(b for b in boxes if b.x0 == 2.04 and b.y1 == 9.0)
     assert clipped.y0 == 8.0
     assert fig.layout.yaxis.range == (22.0, 8.0)  # reversed: morning at the top
